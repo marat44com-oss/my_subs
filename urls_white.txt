@@ -1,0 +1,16 @@
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Vless-Reality-White-Lists-Rus-Mobile.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-checked.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt
+https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-SNI-RU-all.txt
+https://raw.githubusercontent.com/flaafix/AetrisVPN-white-list-lite/refs/heads/main/AetrisVPN.txt
+https://raw.githubusercontent.com/aneek0/goida-vpn-configs/main/githubmirror/26.txt
+https://raw.githubusercontent.com/FLAT447/v2ray-lists/main/WHITE_FULL.txt
+https://raw.githubusercontent.com/FLAT447/v2ray-lists/main/sources/output/WHITE_FULL.txt
+https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni/vless.txt
+https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni/hysteria2.txt
+https://raw.githubusercontent.com/kort0881/vpn-vless-configs-russia/main/data/githubmirror/ru-sni-local/vless.txt
+https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/32.txt
+https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/33.txt
+https://raw.githubusercontent.com/Hidashimora/free-vpn-anti-rkn/main/configs/34.txt
+https://raw.githubusercontent.com/RYZgames31/UWB/HEAD/wcfg
+https://gbr.mydan.online/configs
