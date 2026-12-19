@@ -18,4 +18,4 @@ https://raw.githubusercontent.com/histeenn/VLESS-PO-GRIBI/main/deploy/subscripti
 https://raw.githubusercontent.com/histeenn/VLESS-PO-GRIBI/main/deploy/subscriptions/25.txt
 https://raw.githubusercontent.com/luxxuria/harvester/HEAD/ping_tested.txt
 https://raw.githubusercontent.com/zxcDeadinsulte/scalavpn-configs/HEAD/sub/free_sub
-https://raw.githubusercontent.com/kudryash0vv/kudryash0vv.YKTFLOW/refs/heads/main/configs/kudryash0vv_YKTFLOW_mobile.txt
+https://raw.githubusercontent.com/kudryash0vv/kudryash0vv.YKTFLOW/refs/heads/main/configs/kudryash0vv_YKTFLOW_1.txt
