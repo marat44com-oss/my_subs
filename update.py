@@ -1,16 +1,13 @@
 import re, base64, html, urllib.request, concurrent.futures as cf
 
 PROTO = r"(?:vless|hysteria2|hy2|tuic)://"
-PER_SOURCE = 700        # макс. конфигов с одной подписки
-TOTAL_WHITE = 2000      # макс. конфигов в white
-TOTAL_BLACK = 4000      # макс. конфигов в black
-# источники, в URL которых есть эти фрагменты, идут в white, остальные в black
-WHITE_MARKERS = ["White-Lists", "-wl-", "ru-sni"]
+PER_SOURCE = 1500   # макс. конфигов с одной подписки
+TOTAL = 3000        # макс. конфигов в итоговом файле
 
 def fetch(u):
     try:
         req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-        return urllib.request.urlopen(req, timeout=40).read(20_000_000).decode("utf8", "ignore")
+        return urllib.request.urlopen(req, timeout=40).read(30_000_000).decode("utf8", "ignore")
     except Exception as e:
         print("fail", u, e); return ""
 
@@ -22,29 +19,27 @@ def decode(t):
     except Exception:
         return t
 
-def build(name, texts, total):
-    # берём конфиги по кругу из каждого источника, чтобы один не забил остальные
+def build(name):
+    urls = [l.strip() for l in open(f"urls_{name}.txt") if l.strip()]
+    with cf.ThreadPoolExecutor(6) as ex:
+        texts = list(ex.map(fetch, urls))
     lists = []
-    for t in texts:
+    for u, t in zip(urls, texts):
         links = re.findall(PROTO + r"[^\s<>\"'|]+", html.unescape(decode(t)))
+        print(name, len(links), u.split("/", 3)[-1][:70])
         lists.append(links[:PER_SOURCE])
-    seen = {}
-    i = 0
-    while len(seen) < total and any(i < len(l) for l in lists):
+    seen, i = {}, 0
+    # по кругу из каждого источника, чтобы один большой не вытеснил остальные
+    while len(seen) < TOTAL and any(i < len(l) for l in lists):
         for l in lists:
             if i < len(l):
                 seen.setdefault(l[i].split("#")[0], l[i])
         i += 1
-    out = "\n".join(list(seen.values())[:total])
+    out = "\n".join(list(seen.values())[:TOTAL])
     open(f"{name}.txt", "w").write(out + "\n")
     open(f"{name}_base64.txt", "w").write(base64.b64encode(out.encode()).decode())
-    print(name, len(seen))
+    print("==", name, len(seen))
 
-urls = [l.strip() for l in open("urls.txt") if l.strip()]
-with cf.ThreadPoolExecutor(8) as ex:
-    texts = list(ex.map(fetch, urls))
+build("white")
+build("black")
 
-white = [t for u, t in zip(urls, texts) if any(m in u for m in WHITE_MARKERS)]
-black = [t for u, t in zip(urls, texts) if not any(m in u for m in WHITE_MARKERS)]
-build("white", white, TOTAL_WHITE)
-build("black", black, TOTAL_BLACK)
